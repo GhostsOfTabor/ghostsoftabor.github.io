@@ -78,6 +78,82 @@
   }
   .roles-list li span { color: #999; font-size: 0.95rem; }
 
+  .doc-button {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 28px;
+    background: transparent;
+    color: #d4d4d4;
+    border: 1px solid #8a1c1c;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: inherit;
+  }
+  .doc-button:hover { background: #8a1c1c; color: #fff; }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-header h3 {
+    color: #f0f0f0;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  .modal-close {
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 4px;
+    font-family: inherit;
+  }
+  .modal-close:hover { color: #f0f0f0; }
+  .modal-body {
+    padding: 28px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .doc-content {
+    color: #d4d4d4;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
   .cta {
     background: #141414;
     border: 1px solid #2a2a2a;
@@ -115,6 +191,8 @@
   @media (max-width: 600px) {
     h1 { font-size: 2.2rem; }
     .container { padding: 24px 16px; }
+    .modal-body { padding: 20px; }
+    .modal-header { padding: 16px 20px; }
   }
 </style>
 </head>
@@ -147,6 +225,7 @@
       <li>Submissions will be evaluated on functionality, technical execution, and creativity.</li>
       <li>By participating, you agree not to distribute your cheat for use outside the designated gamemode.</li>
     </ul>
+    <button class="doc-button" onclick="document.getElementById('battleyeModal').classList.add('active')">View BattlEye Agreement</button>
   </section>
 
   <section>
@@ -178,5 +257,249 @@
   </footer>
 
 </div>
+
+<div class="modal-overlay" id="battleyeModal" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>BattlEye Agreement</h3>
+      <button class="modal-close" onclick="document.getElementById('battleyeModal').classList.remove('active')">×</button>
+    </div>
+    <div class="modal-body">
+      <pre class="doc-content">
+<!-- ============================================================= -->
+<!-- PASTE THE BATTLEYE DOCUMENT PLAINTEXT BELOW THIS LINE          -->
+<!-- Do not indent — paste flush left so formatting stays clean.    -->
+<!-- ============================================================= -->
+# Limited Authorization for Security Research and Tooling Development
+
+## BattlEye × Combat Waffle Studios — "Cheat Trials" Competition
+
+
+
+**Issued by:** BattlEye Innovations e.K. ("BattlEye")
+
+**In partnership with:** Combat Waffle Studios, Inc. ("CWS")
+
+**Program:** Cheat Trials — Developer Recruitment Competition
+
+**Covered title:** *Ghosts of Tabor* ("the Game")
+
+**Effective period:** July 24, 2026 – September 24, 2026 (the "Authorization Window")
+
+**Document version:** 1.0
+
+
+
+---
+
+
+
+### 1. Purpose
+
+
+
+BattlEye's software is otherwise protected against reverse engineering, circumvention, and the development of interoperable bypass tooling under BattlEye's End User License Agreement, applicable anti-circumvention law (including but not limited to 17 U.S.C. § 1201, Directive 2001/29/EC Art. 6, and § 95a UrhG), and general computer-misuse statutes.
+
+
+
+This document grants a **narrow, revocable, non-transferable license** to a defined set of participants to perform activities that would otherwise be prohibited, **solely** for the purpose of the Cheat Trials competition organized by CWS to identify candidates for security, anti-cheat, and gameplay development roles.
+
+
+
+Nothing outside the four corners of this document is authorized.
+
+
+
+---
+
+
+
+### 2. Definitions
+
+
+
+- **"Participant"** — a natural person who has (a) registered for Cheat Trials through the official Ghosts of Tabor Discord, (b) accepted the competition rules published at https://ghostsoftabor.github.io/, and (c) accepted the terms of this document in writing.
+
+- **"Authorized Environment"** — the dedicated "Cheats Allowed" gamemode within *Ghosts of Tabor*, and only that gamemode.
+
+- **"Covered Activity"** — the research, development, testing, and demonstration activities defined in Section 3.
+
+- **"Submission"** — any software, source code, script, configuration, documentation, or artifact produced by a Participant under this authorization.
+
+
+
+---
+
+
+
+### 3. Scope of Permitted Activity
+
+
+
+Within the Authorization Window, and only in the Authorized Environment, Participants are permitted to:
+
+
+
+3.1 **Study** the runtime behavior, memory layout, and network protocols of *Ghosts of Tabor* client processes as they interact with BattlEye's client-side components, to the extent necessary to develop a competition Submission.
+
+
+
+3.2 **Develop** software intended to evade, bypass, disable, subvert, or otherwise operate in the presence of BattlEye's detection and enforcement mechanisms as those mechanisms are deployed in *Ghosts of Tabor*.
+
+
+
+3.3 **Test** such software against a live installation of *Ghosts of Tabor* while the Participant's client is connected to a server session running the Authorized Environment.
+
+
+
+3.4 **Demonstrate and submit** such software to CWS competition judges through the official Ghosts of Tabor Discord submission channels, in the form required by CWS.
+
+
+
+---
+
+
+
+### 4. Strict Prohibitions
+
+
+
+Nothing in this authorization permits, and Participants expressly agree not to:
+
+
+
+4.1 Test, run, deploy, or demonstrate any Covered Activity or Submission in any *Ghosts of Tabor* server, session, or gamemode **other than** the Authorized Environment — including but not limited to standard matches, ranked play, private community servers, custom lobbies, or public playtests.
+
+
+
+4.2 Test, run, port, adapt, or apply any Covered Activity, Submission, technique, tool, or derived know-how against **any other game, application, or software product** protected by BattlEye or by any other anti-cheat system. This authorization is game-specific to *Ghosts of Tabor* and vendor-specific to BattlEye's deployment therein.
+
+
+
+4.3 **Sell, license, lease, rent, subscription-gate, donate-ware, trade, barter, or otherwise commercialize** any Submission or component thereof, in whole or in part, whether directly or through intermediaries, third-party marketplaces, forums, resellers, or "private cheat" communities. No monetary or non-monetary consideration of any kind may be accepted in exchange for a Submission or access to it.
+
+
+
+4.4 Distribute a Submission to any person or entity other than CWS competition judges via the official submission channel. Participants may keep Submissions private or public **as source or as a portfolio artifact only**, per the CWS rules; "public" does not authorize distribution as a functional cheat product to end users.
+
+
+
+4.5 Extract, retain, redistribute, or publish BattlEye's proprietary code, signatures, driver binaries, decrypted payloads, or internal detection heuristics beyond what is strictly incidental to a competition Submission. Reverse-engineering artifacts (e.g., disassembly dumps, IDA databases, decompiled sources of BattlEye components) may not be published or shared outside the Participant's private workspace and the sealed Submission itself.
+
+
+
+4.6 Target the accounts, hardware, or sessions of any other player, streamer, or third party. All testing must occur on the Participant's own accounts within the Authorized Environment.
+
+
+
+4.7 Attack, probe, or attempt to access BattlEye's or CWS's back-end infrastructure, telemetry endpoints, license servers, build pipelines, or any system outside the Participant's own client.
+
+
+
+4.8 Continue any Covered Activity after the Authorization Window closes, after the Participant withdraws or is disqualified, or after this authorization is revoked under Section 8.
+
+
+
+---
+
+
+
+### 5. Data Handling and Confidentiality
+
+
+
+5.1 Any BattlEye internals a Participant necessarily observes during Covered Activity are treated as **Confidential Information** of BattlEye and may not be disclosed except within a Submission delivered to CWS judges.
+
+
+
+5.2 CWS judges receive Submissions under a back-to-back confidentiality obligation to BattlEye. BattlEye is entitled to review any Submission that implicates its technology.
+
+
+
+5.3 Personal data collected from Participants (Discord handles, contact information, submission metadata) is processed by CWS as controller; BattlEye receives only what is necessary to administer this authorization and evaluate finalists.
+
+
+
+---
+
+
+
+### 6. Intellectual Property
+
+
+
+6.1 Participants retain authorship of their Submissions as creative works.
+
+
+
+6.2 BattlEye and CWS receive a perpetual, irrevocable, royalty-free license to retain, analyze, and internally use each Submission for the purposes of (a) improving BattlEye's detection capabilities, (b) hardening *Ghosts of Tabor*, and (c) evaluating the Participant for employment.
+
+
+
+6.3 No trademark, service-mark, or trade-dress license is granted. Participants may not represent themselves as endorsed, affiliated with, or sponsored by BattlEye outside the context of the competition itself.
+
+
+
+---
+
+
+
+### 7. Legal Safe Harbor (Scope and Limits)
+
+
+
+7.1 For the duration of the Authorization Window and solely for Covered Activity within scope, BattlEye covenants not to assert against a compliant Participant any claim under BattlEye's EULA, DMCA § 1201 (or foreign equivalents), the Computer Fraud and Abuse Act, or analogous statutes, arising **from the Covered Activity itself**.
+
+
+
+7.2 This covenant **does not** extend to: activity outside the Authorized Environment; activity outside the Authorization Window; activity against any title other than *Ghosts of Tabor*; commercialization or distribution in violation of Section 4; or any conduct constituting an independent tort or crime (fraud, unauthorized access to third-party systems, harassment, etc.).
+
+
+
+7.3 This authorization does not waive, and cannot waive, rights held by third parties (Meta/Oculus platform terms, Steam Subscriber Agreement, other publishers, other anti-cheat vendors). Participants remain responsible for compliance with all such third-party terms.
+
+
+
+---
+
+
+
+### 8. Revocation
+
+
+
+BattlEye may revoke this authorization, in whole or as to a specific Participant, at any time and for any reason, effective upon written notice (including notice posted in the official competition Discord). Grounds include, without limitation: breach of Sections 3–5, disqualification by CWS, or evidence that a Submission or derived know-how has been used outside scope. Upon revocation, the Participant must cease Covered Activity immediately and destroy working copies of Submissions on request.
+
+
+
+---
+
+
+
+### 9. No Warranty; Assumption of Risk
+
+
+
+Covered Activity may result in account flags, hardware bans, or other automated enforcement by systems that cannot distinguish authorized testers in real time. BattlEye and CWS will use reasonable efforts to reverse enforcement actions demonstrably caused by good-faith participation, but make no guarantee. Participants proceed at their own risk and are responsible for their own hardware, accounts, and software environment.
+
+
+
+---
+
+
+
+### 10. Governing Law and Forum
+
+
+
+This authorization is governed by the laws of the Federal Republic of Germany, excluding its conflict-of-laws rules and the UN CISG. Exclusive venue is the competent courts of Kaiserslautern, Germany, without prejudice to BattlEye's right to seek injunctive relief in any jurisdiction where a breach occurs or threatens to occur.
+<!-- ============================================================= -->
+<!-- END OF PASTE AREA                                              -->
+<!-- ============================================================= -->
+</pre>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
